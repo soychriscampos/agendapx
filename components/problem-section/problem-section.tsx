@@ -1,4 +1,5 @@
 import styles from './problem-section.module.css'
+import { Card, Container, Section, SectionHeading } from '@/components/landing/ui'
 
 function BusyReceptionVisual() {
   return (
@@ -59,32 +60,37 @@ function ClosedOfficeVisual() {
 
 export default function ProblemSection() {
   return (
-    <section className={styles.problemSection} aria-labelledby="problem-heading">
-      <div className={`${styles.inner} wrap`}>
+    <Section spacing="none" className={styles.problemSection} aria-labelledby="problem-heading">
+      <Container className={styles.inner}>
         <header className={styles.header}>
-          <p className={styles.eyebrow}>LA REALIDAD DE TU CONSULTORIO</p>
-          <h2 className={styles.heading} id="problem-heading">Los pacientes no siempre vuelven a llamar.</h2>
-          <p className={styles.intro}>Incluso con un excelente equipo, hay momentos en los que atender todas las llamadas resulta difícil.</p>
+          <SectionHeading
+            eyebrow="LA REALIDAD DE TU CONSULTORIO"
+            title="Los pacientes no siempre vuelven a llamar."
+            titleClassName={styles.heading}
+            titleId="problem-heading"
+            description="Incluso con un excelente equipo, hay momentos en los que atender todas las llamadas resulta difícil."
+            descriptionClassName={styles.intro}
+          />
         </header>
 
         <div className={styles.cards}>
-          <article className={styles.card}>
+          <Card as="article" variant="dark" className={styles.card}>
             <div className={styles.visual}><BusyReceptionVisual /></div>
-          <h3 className={styles.cardTitle}>Tú o tu equipo están ocupados.</h3>
-          <p className={styles.cardDescription}>Atendiendo pacientes, gestionando citas o realizando tareas administrativas. No siempre es posible contestar cada llamada.</p>
-          </article>
-          <article className={styles.card}>
+            <h3 className={styles.cardTitle}>Tú o tu equipo están ocupados.</h3>
+            <p className={styles.cardDescription}>Atendiendo pacientes, gestionando citas o realizando tareas administrativas. No siempre es posible contestar cada llamada.</p>
+          </Card>
+          <Card as="article" variant="dark" className={styles.card}>
             <div className={styles.visual}><ClosedOfficeVisual /></div>
             <h3 className={styles.cardTitle}>Cuando no están.</h3>
             <p className={styles.cardDescription}>Por las noches, los fines de semana o durante las vacaciones, tus pacientes siguen necesitando atención.</p>
-          </article>
+          </Card>
         </div>
 
         <p className={styles.closing}>
           <span>Una llamada sin atender.</span>
           <span className={styles.closingAccent}>Una posible cita perdida.</span>
         </p>
-      </div>
-    </section>
+      </Container>
+    </Section>
   )
 }

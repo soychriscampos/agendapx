@@ -1,5 +1,84 @@
 @import "tailwindcss";
 
+/* Tokens de HelloPx: consumidos únicamente por la landing pública. */
+:root {
+  --hp-color-brand: #258db0;
+  --hp-color-brand-strong: #1d718e;
+  --hp-color-brand-soft: #9bd6e9;
+  --hp-color-brand-inverse: #a5d7e8;
+  --hp-color-ink: #18181b;
+  --hp-color-ink-hover: #34343a;
+  --hp-color-text: #52525b;
+  --hp-color-muted: #75868e;
+  --hp-color-border: #e4e4e7;
+  --hp-color-border-cool: #dce8ec;
+  --hp-color-border-soft: #e3e7eb;
+  --hp-color-border-strong: #3b484f;
+  --hp-color-surface: #ffffff;
+  --hp-color-surface-soft: #f6f8f9;
+  --hp-color-surface-cool: #f6f8fa;
+  --hp-color-surface-row: #f3f6f8;
+  --hp-color-surface-accent: #edf5f8;
+  --hp-color-surface-dark: #171d22;
+  --hp-color-text-inverse: #ffffff;
+  --hp-color-text-illustration: #344451;
+  --hp-color-text-detail: #64748b;
+  --hp-color-text-muted: #929ba3;
+  --hp-color-error: #d76c6c;
+  --hp-color-error-text: #b65b5b;
+  --hp-color-error-soft: #fff5f5;
+  --hp-color-error-icon: #fcebec;
+  --hp-color-error-border: #f1dcdc;
+
+  --hp-font-sans: var(--font-geist-sans), Arial, system-ui, sans-serif;
+  --hp-font-size-caption: 0.75rem;
+  --hp-font-size-micro: 0.625rem;
+  --hp-font-size-label: 0.6875rem;
+  --hp-font-size-ui: 0.875rem;
+  --hp-font-size-body: 1rem;
+  --hp-font-size-lead: 1.125rem;
+  --hp-font-size-card-title: 1.25rem;
+  --hp-font-size-section: clamp(2rem, 4vw, 3.0625rem);
+  --hp-font-size-display: clamp(2.5rem, 5vw, 4.0625rem);
+  --hp-font-size-number: clamp(2.5625rem, 4.8vw, 3.875rem);
+  --hp-font-size-problem-title: clamp(1.375rem, 2vw, 1.5rem);
+  --hp-font-size-claim: clamp(1.625rem, 3vw, 2rem);
+  --hp-font-weight-regular: 400;
+  --hp-font-weight-medium: 500;
+  --hp-font-weight-semibold: 600;
+  --hp-line-height-body: 1.65;
+  --hp-line-height-heading: 1.16;
+  --hp-letter-spacing-heading: -0.035em;
+  --hp-letter-spacing-tight: -0.03em;
+
+  --hp-space-1: 4px;
+  --hp-space-2: 8px;
+  --hp-space-3: 12px;
+  --hp-space-4: 16px;
+  --hp-space-6: 24px;
+  --hp-space-8: 32px;
+  --hp-space-12: 48px;
+  --hp-space-16: 64px;
+  --hp-space-section: 91px;
+  --hp-space-section-mobile: 73px;
+  --hp-button-padding-inline: 19px;
+  --hp-container-max: 1100px;
+  --hp-container-gutter: 72px;
+  --hp-container-gutter-tablet: 48px;
+  --hp-container-gutter-mobile: 36px;
+
+  --hp-radius-control: 8px;
+  --hp-radius-card: 12px;
+  --hp-radius-panel: 16px;
+  --hp-radius-panel-compact: 14px;
+  --hp-radius-problem: 18px;
+  --hp-icon-size-small: 16px;
+  --hp-icon-size-standard: 20px;
+  --hp-icon-size-featured: 24px;
+  --hp-icon-stroke: 1.5;
+  --hp-transition-standard: 180ms;
+}
+
 html:has(#hellopx-landing) {
   scroll-behavior: smooth;
 }

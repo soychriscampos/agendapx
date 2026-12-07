@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type CSSProperties } from 'react'
+import { Card } from '@/components/landing/ui'
 
 const money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 })
 
@@ -30,11 +31,11 @@ export default function AppointmentCalculator() {
           <input id="rate" type="range" min="0" max="100" step="5" value={rate} style={fill(rate, 0, 100)} onChange={(event) => setRate(Number(event.target.value))}/>
         </div>
       </div>
-      <div className="calc-result" aria-live="polite">
+      <Card className="calc-result" aria-live="polite">
         <p>Valor mensual potencial</p>
         <strong id="total">{money.format(total)}</strong>
         <p className="disclaimer">Estimación ilustrativa según tus números. No son ingresos garantizados de HelloPx.</p>
-      </div>
+      </Card>
     </div>
   )
 }
