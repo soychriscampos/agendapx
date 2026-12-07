@@ -43,9 +43,20 @@
 .landing :global(.brand img) { width: 28px; height: 28px; object-fit: contain; }
 .landing :global(.nav nav) { display: flex; align-items: center; gap: 24px; font-size: var(--type-ui); }
 .landing :global(.nav nav a:hover) { color: var(--blue); }
-.landing :global(.hero) { padding: 68px 0 87px; background: radial-gradient(ellipse at 85% 50%, #f0f7fa, #fff 55%); }
-.landing :global(.hero-grid) { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
-.landing :global(.lead) { max-width: 475px; margin: 24px 0 28px; font-size: var(--type-lead); line-height: 1.65; }
+.landing :global(.hero) { position: relative; isolation: isolate; padding: 58px 0 0; background: #fff; text-align: center; }
+.landing :global(.hero)::before { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: clamp(360px, 72vh, 620px); background-image: radial-gradient(circle, color-mix(in srgb, var(--blue) 18%, transparent) 1px, transparent 1.2px); background-size: 22px 22px; content: ''; pointer-events: none; transform: translateX(-50%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 48%, transparent 100%); }
+.landing :global(.hero-content) { max-width: 1250px; padding-bottom: 78px; }
+.landing :global(.hero > [role='region'][aria-label='Demostración de llamada de HelloPx']) { position: relative; top: -39px; }
+.landing :global(.hero-eyebrow) { margin-bottom: 30px; color: var(--blue); font-size: var(--type-caption); font-weight: var(--weight-medium); letter-spacing: .09em; text-transform: uppercase; }
+.landing :global(.hero h1) { max-width: 1200px; margin-inline: auto; font-size: var(--type-display); }
+.landing :global(.lead) { max-width: 540px; margin: 30px auto 30px; font-size: var(--type-lead); line-height: 1.65; }
+.landing :global(.hero-actions) { display: flex; justify-content: center; }
+.landing :global(.hero-benefits) { overflow: hidden; width: 100%; background: var(--blue); padding-block: 23px; color: #fff; }
+.landing :global(.hero-benefits-track) { display: flex; width: max-content; animation: hp-benefits-marquee 48s linear infinite; will-change: transform; }
+.landing :global(.hero-benefits-group) { display: flex; flex: 0 0 auto; align-items: center; gap: 48px; margin: 0; padding: 0 48px 0 0; list-style: none; }
+.landing :global(.hero-benefits li) { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; color: #fff; font-size: var(--type-body); white-space: nowrap; }
+.landing :global(.hero-benefits li::before) { color: #fff; font-size: 1.2em; font-weight: var(--weight-medium); content: '✓'; }
+@keyframes hp-benefits-marquee { to { transform: translateX(-16.666667%); } }
 
 .landing :global(.call) { min-height: 382px; display: flex; flex-direction: column; border: 1px solid #d7e0e5; border-radius: 12px; background: #fff; padding: 21px 23px; box-shadow: 0 24px 56px #22343d1c, 0 5px 14px #22343d0a; }
 .landing :global(.call-head) { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #dce5e9; padding-bottom: 11px; font-size: var(--type-ui); font-weight: var(--weight-medium); }
@@ -172,7 +183,7 @@
 
 @media (max-width: 900px) {
   .landing :global(.wrap) { width: calc(100% - 48px); }
-  .landing :global(.hero-grid), .landing :global(.choice-grid) { grid-template-columns: 1fr; gap: 35px; }
+  .landing :global(.choice-grid) { grid-template-columns: 1fr; gap: 35px; }
   .landing :global(.call) { width: 100%; max-width: 600px; margin-inline: auto; }
   .landing :global(.rules) { max-width: 600px; }
   .landing :global(.calc-grid) { gap: 35px; }
@@ -182,8 +193,13 @@
   .landing :global(.wrap) { width: calc(100% - 36px); }
   .landing :global(.nav) { height: 66px; }
   .landing :global(.nav nav a) { display: none; }
-  .landing :global(.hero) { padding: 36px 0 67px; }
-  .landing :global(.call) { padding: 17px; }
+  .landing :global(.hero) { padding-top: 34px; }
+  .landing :global(.hero-content) { padding-bottom: 48px; }
+  .landing :global(.hero > [role='region'][aria-label='Demostración de llamada de HelloPx']) { top: -24px; }
+  .landing :global(.hero-eyebrow) { margin-bottom: 21px; }
+  .landing :global(.lead) { margin: 22px auto 25px; }
+  .landing :global(.hero-benefits) { padding-block: 18px; }
+  .landing :global(.hero-benefits-group) { gap: 28px; padding-right: 28px; }
   .landing :global(.transcript) { min-height: 224px; }
   .landing :global(.outcomes) { min-height: max(71px, calc(164px - 15vw)); }
   .landing :global(.section) { padding-block: 73px; }
@@ -205,6 +221,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .landing :global(.wave i), .landing :global(.loading i) { animation: none; }
+  .landing :global(.hero-benefits-track) { width: 100%; justify-content: center; animation: none; }
+  .landing :global(.hero-benefits-group:first-child) { width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px 24px; padding-right: 0; }
+  .landing :global(.hero-benefits-group:not(:first-child)) { display: none; }
   .landing :global(.utterance.is-visible), .landing :global(.outcome) { animation: none; }
   .landing :global(.reveal) { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

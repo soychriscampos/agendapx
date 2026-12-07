@@ -3,9 +3,10 @@ import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
 import AppointmentCalculator from '@/components/appointment-calculator'
-import HeroConversation from '@/components/landing-v5/hero-conversation'
 import LandingEnhancements from '@/components/landing-v5/landing-enhancements'
 import ModeSelector from '@/components/landing-v5/mode-selector'
+import ProblemSection from '@/components/problem-section/problem-section'
+import VoiceCallDemo from '@/components/voice-call-demo/voice-call-demo'
 import { redirectAuthenticatedUser } from '@/lib/auth'
 import styles from './landing.module.css'
 
@@ -17,6 +18,13 @@ const faqs = [
   ['¿Puede trabajar junto con mi recepcionista?', 'Por supuesto. Y de hecho puede ayudarle a recibir las llamadas mientras atiende a los px que están en tu consultorio, así no se descuida nada.'],
   ['Sólo estoy yo en mi consultorio, ¿HelloPx es para mí?', 'HelloPx puede encargarse de todo el trabajo de recepción de llamadas mientras tú te enfocas en la consulta. Así que la respuesta es sí.'],
   ['¿HelloPx cuenta con agenda?', 'Sí. Esta agenda permite al asistente consultar disponibilidad, agendar y ver a quiénes llamar para confirmar su cita. Pero también tanto el asistente como tú, o alguien de tu equipo, pueden agregar citas o cancelarlas de manera manual.'],
+]
+
+const heroBenefits = [
+  'Tu mismo número',
+  'Atención inmediata',
+  'Disponibilidad 24/7',
+  'Especialización en áreas de la salud',
 ]
 
 function VoiceWave({ id, bars }: { id: string; bars: number }) {
@@ -48,15 +56,28 @@ export default async function Home() {
 
       <main id="hellopx-landing" className="flex-1">
         <section className="hero">
-          <div className="wrap hero-grid">
-            <div>
-              <h1>El teléfono de tu consultorio <span className="blue">siempre contesta,</span> incluso fuera de horario.</h1>
-              <p className="lead">HelloPx es un asistente de voz con inteligencia artificial. Atiende llamadas, agenda citas y llama para confirmarlas.</p>
+          <div className="wrap hero-content">
+            <p className="hero-eyebrow">Diseñado para consultorios y clínicas.</p>
+            <h1>Sin llamadas perdidas.</h1>
+            <h1><span className="blue">Sin citas perdidas.</span></h1>
+            <p className="lead">HelloPx es tu recepcionista virtual con IA y voz natural. Te agendará citas, llamará para confirmarlas y atendará las llamadas de tus pacientes al instante, incluso fuera de horario.</p>
+            <div className="hero-actions">
               <button className="btn rounded-lg bg-zinc-900 text-sm font-medium text-white" data-demo type="button">Agenda tu demo ↗</button>
             </div>
-            <HeroConversation />
+          </div>
+          <VoiceCallDemo />
+          <div className="hero-benefits" role="region" aria-label="Beneficios de HelloPx">
+            <div className="hero-benefits-track">
+              {Array.from({ length: 6 }, (_, groupIndex) => (
+                <ul className="hero-benefits-group" key={groupIndex} aria-hidden={groupIndex > 0 ? true : undefined}>
+                  {heroBenefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
+                </ul>
+              ))}
+            </div>
           </div>
         </section>
+
+        <ProblemSection />
 
         <section className="section wrap reveal" id="como" data-reveal>
           <p className="eyebrow">CÓMO FUNCIONA</p>
