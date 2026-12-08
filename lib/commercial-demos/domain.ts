@@ -174,6 +174,13 @@ export async function listCommercialDemoBookings(options: {
   return (data ?? []) as unknown as CommercialDemoBooking[]
 }
 
+export async function getCommercialDemoBooking(bookingId: string): Promise<CommercialDemoBooking> {
+  const admin = createAdminClient()
+  const { data, error } = await admin.from('commercial_demo_bookings').select('*').eq('id', bookingId).maybeSingle()
+  if (error || !data) throw new CommercialDemoError('BOOKING_NOT_FOUND', 'No se encontró la demostración seleccionada.')
+  return data as unknown as CommercialDemoBooking
+}
+
 export async function createCommercialDemoBooking(input: CreateCommercialDemoBookingInput): Promise<CommercialDemoBookingReceipt> {
   const admin = createAdminClient()
   const { data, error } = await admin.rpc('commercial_demo_create_booking', {

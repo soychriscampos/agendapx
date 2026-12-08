@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { logout } from '@/app/actions'
 import { AgendaContent } from '@/components/agenda/agenda-content'
+import { MasterNavigation } from '@/components/master/master-navigation'
 import { DoctorScheduleForm } from '@/components/schedule/doctor-schedule-form'
 import type { AgendaContext } from '@/lib/agenda/context'
 import type { DoctorSchedule, RecurringUnavailability } from '@/lib/schedule/doctor-schedule'
@@ -42,6 +43,7 @@ export function AgendaView({ context, doctorName, schedule, recurringUnavailabil
             </form>
           </div>
         </header>
+        <MasterNavigation active="doctors" />
         <div className="mt-8">
           <AgendaContent context={context} unavailability={unavailability} appointments={appointments} />
           {schedule ? <div className="mt-10"><DoctorScheduleForm doctorId={context.doctorId} schedule={schedule} recurringUnavailability={recurringUnavailability ?? []} /></div> : null}
