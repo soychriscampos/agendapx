@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { ArrowUpRight, CalendarDays, Check, CheckCircle2, Clock3, Headset, LockKeyhole, MessageCircle, MinusCircle, Phone, Settings2, ShieldCheck, WalletCards } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
-import LandingEnhancements from '@/components/landing-v5/landing-enhancements'
 import ScrollReveal from '@/components/scroll-reveal'
 import ProblemSection from '@/components/problem-section/problem-section'
 import VoiceCallDemo from '@/components/voice-call-demo/voice-call-demo'
 import { Button, Card, Container, Icon, Section, SectionHeading } from './ui'
 import styles from './sections.module.css'
 import LandingInteractions from './landing-interactions'
+import CommercialDemoBooking from './commercial-demo-booking'
 
 const benefits = ['Tu mismo número', 'Atención inmediata', 'Disponibilidad 24/7', 'Especialización en áreas de la salud']
 
@@ -146,7 +146,7 @@ export function LandingFooter() {
   </Container></footer>
 }
 
-export function LandingClientEnhancements() { return <><LandingEnhancements /><ScrollReveal /></> }
+export function LandingClientEnhancements() { return <><CommercialDemoBooking /><ScrollReveal /></> }
 
 // Secciones heredadas conservadas para revisión futura. La especificación aprobada
 // las retira del renderizado, pero sus componentes no se eliminan.
