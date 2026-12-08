@@ -1,9 +1,9 @@
 import { redirectAuthenticatedUser } from '@/lib/auth'
 import styles from './landing.module.css'
 import {
-  AudioPreviewSection,
   CalculatorSection,
   FAQSection,
+  FeaturesSection,
   FinalCTASection,
   HeroSection,
   HowItWorksSection,
@@ -13,7 +13,7 @@ import {
   LimitsSection,
   ModeAndRulesSection,
   ProblemSection,
-  StatementSection,
+  SpecializationSection,
 } from '@/components/landing/sections'
 
 export default async function Home() {
@@ -25,11 +25,11 @@ export default async function Home() {
       <main id="hellopx-landing" className="flex-1">
         <HeroSection />
         <ProblemSection />
-        <HowItWorksSection />
-        <StatementSection />
+        <FeaturesSection />
+        <SpecializationSection />
         <ModeAndRulesSection />
         <CalculatorSection />
-        <AudioPreviewSection />
+        <HowItWorksSection />
         <LimitsSection />
         <FAQSection />
         <FinalCTASection />

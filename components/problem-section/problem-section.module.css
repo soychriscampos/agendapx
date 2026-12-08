@@ -4,7 +4,7 @@
 }
 
 .inner {
-  padding-block: 108px 104px;
+  padding-block: var(--hp-space-section);
 }
 
 .header {
@@ -43,6 +43,14 @@
   min-width: 0;
   flex-direction: column;
   padding: 28px;
+  border-radius: var(--hp-radius-card);
+  background: var(--hp-color-surface-cool);
+}
+
+.problemSection .card {
+  border-color: var(--hp-color-border);
+  border-radius: var(--hp-radius-card);
+  background: var(--hp-color-surface-cool);
 }
 
 .visual {
@@ -177,7 +185,7 @@
 
 .problemSection .cardTitle {
   margin: 0 0 var(--hp-space-2);
-  color: var(--hp-color-text-inverse);
+  color: var(--hp-color-ink);
   font-size: var(--hp-font-size-problem-title);
   font-weight: var(--hp-font-weight-semibold);
   letter-spacing: -0.025em;
@@ -185,7 +193,7 @@
 }
 
 .problemSection .cardDescription {
-  color: var(--hp-color-text-inverse);
+  color: var(--hp-color-text);
   font-size: var(--hp-font-size-body);
   line-height: 1.6;
 }
@@ -214,7 +222,7 @@
   }
 
   .inner {
-    padding-block: 72px;
+    padding-block: var(--hp-space-section-mobile);
   }
 
   .problemSection .heading {

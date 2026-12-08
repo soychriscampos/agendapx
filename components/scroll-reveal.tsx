@@ -1,51 +1,50 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect } from 'react'
+import styles from '@/app/landing.module.css'
 
-type ScrollRevealProps = {
-  children: ReactNode
-}
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
 
-export default function ScrollReveal({ children }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [isReady, setIsReady] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
+/** Progressive enhancement for explicitly marked landing content. */
+export default function ScrollReveal() {
+  useLayoutEffect(() => {
+    const root = document.getElementById('hellopx-landing')
+    if (!root || !('IntersectionObserver' in window) || window.matchMedia(reducedMotionQuery).matches) return
 
-  useEffect(() => {
-    const element = ref.current
+    const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal-stagger]'))
+      .flatMap((group) => Array.from(group.children)
+        .filter((child): child is HTMLElement => child instanceof HTMLElement && child.hasAttribute('data-reveal-item'))
+        .map((target, index) => {
+          target.style.setProperty('--reveal-delay', `${index * 80}ms`)
+          return target
+        }))
 
-    if (!element) return
+    root.querySelectorAll<HTMLElement>('[data-reveal]').forEach((target) => {
+      if (target.dataset.revealDelay) target.style.setProperty('--reveal-delay', `${target.dataset.revealDelay}ms`)
+      targets.push(target)
+    })
 
-    setIsReady(true)
+    const uniqueTargets = [...new Set(targets)]
+    if (uniqueTargets.length === 0) return
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIsVisible(true)
-      return
-    }
+    uniqueTargets.forEach((target) => target.classList.add('reveal'))
+    root.classList.add(styles.motionReady)
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
         if (!entry.isIntersecting) return
+        entry.target.classList.add('visible')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
 
-        setIsVisible(true)
-        observer.disconnect()
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
+    uniqueTargets.forEach((target) => observer.observe(target))
 
-    observer.observe(element)
-
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      root.classList.remove(styles.motionReady)
+    }
   }, [])
 
-  return (
-    <div
-      ref={ref}
-      className="scroll-reveal"
-      data-reveal-ready={isReady || undefined}
-      data-revealed={isVisible || undefined}
-    >
-      {children}
-    </div>
-  )
+  return null
 }

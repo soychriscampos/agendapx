@@ -114,7 +114,7 @@
 
 .error { max-width: 420px; margin-top: 10px; color: #7d3d37; font-size: var(--hp-font-size-caption); }
 .footer { border-top: 1px solid var(--hp-color-border); background: #fff; padding: 13px 20px; }
-.demo > .disclaimer { display: block; box-sizing: border-box; width: min(100%, 570px); max-width: 570px; margin: 0 auto; padding: 8px 12px; color: var(--hp-color-muted); font-size: var(--hp-font-size-caption); line-height: 1.55; text-align: center; }
+.demo > .disclaimer { display: block; box-sizing: border-box; width: min(100%, 570px); max-width: 570px; margin: 0 auto; padding: 8px 12px; color: var(--hp-color-subtle); font-size: var(--hp-font-size-caption); line-height: 1.55; text-align: center; }
 
 @media (max-width: 620px) {
   .demo { width: min(780px, calc(100% - 36px)); border-radius: var(--hp-radius-panel-compact); }

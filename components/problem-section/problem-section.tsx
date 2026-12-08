@@ -48,7 +48,7 @@ function ClosedOfficeVisual() {
       <path d="M34 29v5l3.5 2" fill="none" stroke="#258DB0" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
       <text x="51" y="38" fontSize="12" fill="#64748B">Fuera de horario</text>
       <text x="160" y="112" fontSize="43" fontWeight="500" textAnchor="middle" fill="#303039" letterSpacing="-1.8">21:37</text>
-      <text x="160" y="133" fontSize="12" textAnchor="middle" fill="#92929B">Consultorio cerrado</text>
+      <text x="160" y="133" fontSize="12" textAnchor="middle" fill="var(--hp-color-subtle)">Consultorio cerrado</text>
       <rect x="13" y="170" width="294" height="44" rx="8" fill="#FFF5F5" stroke="#F1DCDC" />
       <circle cx="37" cy="192" r="15" fill="#FCEBEC" />
       <path d="M7.1 3.8h2.4l1.2 4.1-1.8 1.7a15 15 0 0 0 5.5 5.5l1.7-1.8 4.1 1.2v2.4a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 5.1 6 2 2 0 0 1 7.1 3.8Z" transform="translate(28.4 183.4) scale(.72)" fill="none" stroke="#D76C6C" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -73,20 +73,20 @@ export default function ProblemSection() {
           />
         </header>
 
-        <div className={styles.cards}>
-          <Card as="article" variant="dark" className={styles.card}>
+        <div className={styles.cards} data-reveal-stagger>
+          <Card as="article" className={styles.card} data-reveal-item>
             <div className={styles.visual}><BusyReceptionVisual /></div>
             <h3 className={styles.cardTitle}>Tú o tu equipo están ocupados.</h3>
             <p className={styles.cardDescription}>Atendiendo pacientes, gestionando citas o realizando tareas administrativas. No siempre es posible contestar cada llamada.</p>
           </Card>
-          <Card as="article" variant="dark" className={styles.card}>
+          <Card as="article" className={styles.card} data-reveal-item>
             <div className={styles.visual}><ClosedOfficeVisual /></div>
             <h3 className={styles.cardTitle}>Cuando no están.</h3>
             <p className={styles.cardDescription}>Por las noches, los fines de semana o durante las vacaciones, tus pacientes siguen necesitando atención.</p>
           </Card>
         </div>
 
-        <p className={styles.closing}>
+        <p className={styles.closing} data-reveal data-reveal-delay="160">
           <span>Una llamada sin atender.</span>
           <span className={styles.closingAccent}>Una posible cita perdida.</span>
         </p>

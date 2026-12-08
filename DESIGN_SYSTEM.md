@@ -1,6 +1,6 @@
 # HelloPx Design System
 
-Estado: implementado para la landing pública en la Fase 1. Los valores describen el código actual; no representan un rediseño ni una especificación de producto para la aplicación interna.
+Estado: implementado para la landing pública aprobada (diciembre de 2026). Los valores describen el código actual; no representan una especificación de producto para la aplicación interna.
 
 ## Principios y alcance
 
@@ -75,9 +75,15 @@ Estado: implementado para la landing pública en la Fase 1. Los valores describe
 
 - Escala base: `--hp-space-1/2/3/4/6/8/12/16` = `4/8/12/16/24/32/48/64px`.
 - Padding inline del botón compartido: `--hp-button-padding-inline` = `19px`; el padding vertical usa `--hp-space-3` (`12px`).
-- Padding vertical de sección: `--hp-space-section` = `91px`; en móvil, el componente compartido usa `--hp-space-section-mobile` = `73px`.
+- Padding vertical de sección: `--hp-space-section` = `64px`; en móvil, el componente compartido usa `--hp-space-section-mobile` = `48px`.
+- Los bloques de sección compartidos llevan un borde superior de `--hp-color-border-cool`; el footer usa el token de borde oscuro. El hero separa la demo y el marquee con `--hp-space-8`.
+- El texto del hero conserva 24px antes del CTA y usa el color de texto normal para la descripción; sus eyebrows usan `--hp-color-brand-strong`.
+- El cierre de funcionalidades queda a 44px de las cards en escritorio y 32px en móvil, con primera línea ink y segunda línea brand, como el cierre de ProblemSection.
+- El encabezado e introducción de funcionalidades se centran explícitamente; las etiquetas de pasos usan azul de marca fuerte y conservan 24px de distancia de su ilustración (20px en móvil). La descripción de privacidad usa blanco sobre la superficie oscura.
+- El encabezado completo de Cómo funciona (eyebrow, título e introducción) se centra; su flujo de conexión usa tres elementos interiores del mismo tamaño conectados con una línea y flecha, y el icono de configuración usa azul de marca.
+- Los diagramas de modos usan un viewBox SVG compartido de 430×400 con nodos de radio 12px, tipografía Geist en escala UI/caption, iconos outline Lucide de 20px con stroke 1.6, colores de los tokens de ilustración y ancho máximo de 430px.
 - Contenedor: `--hp-container-max` = `1100px`; gutter de escritorio/tablet/móvil = `72/48/36px`.
-- Radios: control `8px`, card `12px`, panel `16px`, card oscura de ProblemSection `18px`; VoiceCallDemo baja a `14px` en móvil.
+- Radios: control `8px`, card `12px`, panel `16px`; las cards de ProblemSection usan la superficie fría `#f6f8fa`, texto oscuro y radio `12px`. La variante oscura conserva su radio especializado de `18px`; VoiceCallDemo baja a `14px` en móvil.
 - Iconos: pequeño `16px`, estándar `20px`, destacado `24px`; stroke `1.5`.
 - Transición compartida: `--hp-transition-standard` = `180ms`.
 - Las media queries conservan los límites actuales de `900px`, `700px`, `620px`, `380px` y `360px`. CSS no permite usar custom properties ordinarias dentro de condiciones `@media`; se registran aquí para evitar introducir valores nuevos y se mantienen junto a los módulos que los consumen.
@@ -100,13 +106,17 @@ Las secciones conservan sus composiciones propias y consumen esos componentes cu
 ## Responsive
 
 - `Container` usa gutters de `72px`, `48px` hasta `900px`, y `36px` hasta `620px`.
-- Secciones generales usan `91px` de padding vertical y `73px` hasta `620px`.
+- Secciones generales usan `64px` de padding vertical y `48px` hasta `620px`.
 - ProblemSection apila sus cards a `700px`; mantiene el ajuste compacto de ilustraciones en pantallas pequeñas.
 - VoiceCallDemo conserva sus breakpoints específicos; no se alteró su Canvas ni sus estados.
-- El marquee y las animaciones existentes respetan `prefers-reduced-motion`.
+- El marquee y las animaciones existentes respetan `prefers-reduced-motion`. El scroll reveal de la landing usa `IntersectionObserver` (threshold `0.12`, root margin `0px 0px -8% 0px`), opacidad `0→1`, desplazamiento vertical `16px→0`, `550ms`, easing `cubic-bezier(0.16, 1, 0.3, 1)` y stagger de `80ms`; cada elemento se revela una sola vez.
 
 ## Excepciones visuales
 
 - Esfera Canvas en VoiceCallDemo, sus degradados, halo y control de reproducción.
 - SVG especializados de ProblemSection, incluidas sus dimensiones y colores de interfaz ilustrativa.
+- La etiqueta pequeña «Consultorio cerrado» usa `--hp-color-subtle` para cumplir contraste AA; se conserva intacta la composición de la ilustración.
 - Estilos de controles propios de calculadora, selector de modo y diálogo, que conservan su interacción actual.
+- Ilustraciones estáticas de funcionalidades, configuración del consultorio y pasos, con datos de ejemplo; no representan controles interactivos de la aplicación.
+- Diagramas SVG del selector de modo y el círculo con logotipo del cierre comercial.
+- `StatementSection` y `AudioPreviewSection` permanecen como componentes heredados sin renderizar, para revisión posterior conforme a la especificación maestra.

@@ -38,9 +38,9 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <>
-      {eyebrow ? <p className={classes(styles.eyebrow, 'eyebrow', tone === 'inverse' ? styles.inverse : undefined)}>{eyebrow}</p> : null}
-      <h2 id={titleId} className={classes(styles.headingTitle, titleClassName, tone === 'inverse' ? styles.inverse : undefined)}>{title}</h2>
-      {description ? <p className={classes(styles.description, descriptionClassName)}>{description}</p> : null}
+      {eyebrow ? <p data-reveal data-reveal-delay="0" className={classes(styles.eyebrow, 'eyebrow', tone === 'inverse' ? styles.inverse : undefined)}>{eyebrow}</p> : null}
+      <h2 data-reveal data-reveal-delay={eyebrow ? '80' : '0'} id={titleId} className={classes(styles.headingTitle, 'headingTitle', titleClassName, tone === 'inverse' ? styles.inverse : undefined)}>{title}</h2>
+      {description ? <p data-reveal data-reveal-delay={eyebrow ? '160' : '80'} className={classes(styles.description, 'description', descriptionClassName)}>{description}</p> : null}
     </>
   )
 }

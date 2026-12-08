@@ -5,6 +5,7 @@
 }
 
 .section {
+  border-top: 1px solid var(--hp-color-border-cool);
   padding-block: var(--hp-space-section);
 }
 .section[data-spacing='none'] { padding-block: 0; }
@@ -15,6 +16,9 @@
   font-weight: var(--hp-font-weight-medium);
   letter-spacing: 0.09em;
 }
+
+:global(#hellopx-landing) .eyebrow { color: var(--hp-color-brand-strong); }
+:global(#hellopx-landing) .eyebrow.inverse { color: var(--hp-color-brand-inverse); }
 
 .headingTitle {
   color: var(--hp-color-ink);

@@ -9,6 +9,7 @@
   --hp-color-ink: #18181b;
   --hp-color-ink-hover: #34343a;
   --hp-color-text: #52525b;
+  --hp-color-subtle: #71717a;
   --hp-color-muted: #75868e;
   --hp-color-border: #e4e4e7;
   --hp-color-border-cool: #dce8ec;
@@ -59,8 +60,8 @@
   --hp-space-8: 32px;
   --hp-space-12: 48px;
   --hp-space-16: 64px;
-  --hp-space-section: 91px;
-  --hp-space-section-mobile: 73px;
+  --hp-space-section: 64px;
+  --hp-space-section-mobile: 48px;
   --hp-button-padding-inline: 19px;
   --hp-container-max: 1100px;
   --hp-container-gutter: 72px;
@@ -116,22 +117,6 @@ html:has(#hellopx-landing) {
   display: inline-block;
   min-width: 1.2em;
   animation: hero-typing-dots 900ms ease-in-out infinite;
-}
-
-.scroll-reveal {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.scroll-reveal[data-reveal-ready='true'] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-reveal[data-reveal-ready='true'][data-revealed='true'] {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @keyframes onboarding-step-forward {
@@ -224,12 +209,6 @@ html[data-onboarding-direction='back'] main > section {
   .hero-call-pulse,
   .hero-typing-dots {
     animation: none;
-  }
-
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   html[data-onboarding-direction='forward'] main section,
