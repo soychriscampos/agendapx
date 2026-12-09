@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 
 import { requireRole } from '@/lib/auth'
 import { getDateTimeInTimezone, localDateTimeToUtc } from '@/lib/agenda/timezone'
+import { deliverCommercialDemoEmail, retryCommercialDemoEmail } from '@/lib/commercial-demos/email-delivery'
 import {
   CommercialDemoError,
   changeCommercialDemoStatus,
@@ -12,11 +13,13 @@ import {
   getCommercialDemoBooking,
   replaceCommercialDemoAvailability,
   rescheduleCommercialDemoBooking,
+  sanitizeCommercialDemoEmailError,
   updateCommercialDemoBookingDetails,
   updateCommercialDemoSettings,
 } from '@/lib/commercial-demos/domain'
 import type { CommercialDemoAvailabilityInput, CommercialDemoSettings } from '@/lib/commercial-demos/domain'
 import type { CommercialDemoStatus } from '@/lib/commercial-demos/calendar'
+import type { CommercialDemoTransactionalEmailType } from '@/lib/email/commercial-demo-template'
 
 export type DemoActionState = { error?: string; success?: string }
 type DemoTask = () => Promise<void>
@@ -98,14 +101,49 @@ function isMeetLink(value: string) {
 }
 
 export async function confirmCommercialDemo(_state: DemoActionState, formData: FormData): Promise<DemoActionState> {
-  return runMasterTask(async () => {
+  let emailStatus: 'SENT' | 'ALREADY_SENT' | 'IN_PROGRESS' | 'FAILED' | null = null
+  const result = await runMasterTask(async () => {
     const bookingId = requireUuid(text(formData, 'booking_id'), 'demostración')
     const meetUrl = text(formData, 'google_meet_url')
     if (!isMeetLink(meetUrl)) throw new Error('Escribe un enlace HTTPS válido de meet.google.com, por ejemplo https://meet.google.com/abc-defg-hij.')
     const booking = await getCommercialDemoBooking(bookingId)
     await updateCommercialDemoBookingDetails({ bookingId, googleMeetUrl: meetUrl, internalNotes: booking.internal_notes })
-    await changeCommercialDemoStatus(bookingId, 'CONFIRMED')
+    const confirmed = await changeCommercialDemoStatus(bookingId, 'CONFIRMED')
+    try {
+      const emailResult = await deliverCommercialDemoEmail(confirmed.id, 'BOOKING_CONFIRMED')
+      emailStatus = emailResult.status
+    } catch (error) {
+      emailStatus = 'FAILED'
+      console.error('[Commercial demo email] No se pudo iniciar la confirmación por correo.', {
+        bookingId, error: sanitizeCommercialDemoEmailError(error),
+      })
+    }
   }, 'Demostración confirmada.')
+  if (result.success && emailStatus === 'FAILED') {
+    return { success: 'Demostración confirmada. El correo falló y quedó registrado para reintento desde este detalle.' }
+  }
+  if (result.success && emailStatus === 'IN_PROGRESS') {
+    return { success: 'Demostración confirmada. El correo ya tiene un intento de envío en curso.' }
+  }
+  return result
+}
+
+export async function retryCommercialDemoEmailAction(_state: DemoActionState, formData: FormData): Promise<DemoActionState> {
+  let emailStatus: 'SENT' | 'ALREADY_SENT' | 'IN_PROGRESS' | 'FAILED' | null = null
+  const result = await runMasterTask(async () => {
+    const bookingId = requireUuid(text(formData, 'booking_id'), 'demostración')
+    const emailType = text(formData, 'email_type') as CommercialDemoTransactionalEmailType
+    if (!['BOOKING_RECEIVED', 'BOOKING_ADMIN_NOTIFICATION', 'BOOKING_CONFIRMED'].includes(emailType)) {
+      throw new Error('El tipo de correo no se puede reintentar desde este panel.')
+    }
+    const retry = await retryCommercialDemoEmail(bookingId, emailType)
+    emailStatus = retry.status
+    if (retry.status === 'FAILED') throw new Error(retry.message ?? 'No se pudo reintentar el correo.')
+  }, 'Correo enviado.')
+  if (!result.success) return result
+  if (emailStatus === 'IN_PROGRESS') return { success: 'Ya hay un intento de envío en curso.' }
+  if (emailStatus === 'ALREADY_SENT') return { success: 'Este correo ya se había enviado.' }
+  return result
 }
 
 export async function changeCommercialDemoStatusAction(_state: DemoActionState, formData: FormData): Promise<DemoActionState> {

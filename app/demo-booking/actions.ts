@@ -2,7 +2,8 @@
 
 import { headers } from 'next/headers'
 import { addLocalDays } from '@/lib/agenda/timezone'
-import { CommercialDemoError, createCommercialDemoBooking, getCommercialDemoAvailability } from '@/lib/commercial-demos/domain'
+import { CommercialDemoError, createCommercialDemoBooking, getCommercialDemoAvailability, sanitizeCommercialDemoEmailError } from '@/lib/commercial-demos/domain'
+import { deliverCommercialDemoEmail } from '@/lib/commercial-demos/email-delivery'
 
 const timezone = 'America/Mazatlan'
 const privacyNoticeVersion = 'commercial-demo-v1'
@@ -109,6 +110,16 @@ export async function requestDemoBooking(input: BookingLead) {
       whatsapp: input.whatsapp.trim(), email: input.email.trim().toLowerCase(), startAt: input.startAt,
       privacyAcceptedAt: new Date().toISOString(), privacyNoticeVersion,
     })
+    try {
+      await Promise.all([
+        deliverCommercialDemoEmail(receipt.id, 'BOOKING_RECEIVED'),
+        deliverCommercialDemoEmail(receipt.id, 'BOOKING_ADMIN_NOTIFICATION'),
+      ])
+    } catch (error) {
+      console.error('[Commercial demo email] No se pudieron completar las notificaciones.', {
+        error: sanitizeCommercialDemoEmailError(error),
+      })
+    }
     return { ok: true as const, booking: receipt, timezone }
   } catch (error) {
     const code = error instanceof CommercialDemoError ? error.code : 'BOOKING_FAILED'

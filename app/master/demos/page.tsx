@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 import { logout } from '@/app/actions'
 import { DemoBookingManagement, DemoScheduleManagement } from '@/components/master/demos/demos-management'
+import { DemoEmailDeliveries, type DemoEmailDeliveryRow } from '@/components/master/demos/demo-email-deliveries'
 import { MasterNavigation } from '@/components/master/master-navigation'
 import { getDateTimeInTimezone } from '@/lib/agenda/timezone'
 import { requireRole } from '@/lib/auth'
@@ -12,6 +13,7 @@ import {
   getCommercialDemoSettings,
   listCommercialDemoBlocks,
   listCommercialDemoBookings,
+  listCommercialDemoEmailDeliveries,
 } from '@/lib/commercial-demos/domain'
 import type { CommercialDemoBooking } from '@/lib/commercial-demos/domain'
 
@@ -150,7 +152,7 @@ function DemoCalendar({ month, bookings, filters }: {
   )
 }
 
-function ProspectDetails({ booking }: { booking: CommercialDemoBooking }) {
+function ProspectDetails({ booking, emailDeliveries }: { booking: CommercialDemoBooking; emailDeliveries: DemoEmailDeliveryRow[] }) {
   const whatsappDigits = booking.whatsapp.replace(/\D/g, '')
   return (
     <section id="details" aria-labelledby="details-title" className="mt-6 scroll-mt-6 rounded-xl border border-zinc-200 bg-white p-5 sm:p-6">
@@ -176,6 +178,7 @@ function ProspectDetails({ booking }: { booking: CommercialDemoBooking }) {
           <div className="mt-3"><DemoBookingManagement key={`${booking.id}-${booking.start_at}-${booking.status}`} booking={booking} /></div>
         </div>
       </div>
+      <DemoEmailDeliveries bookingId={booking.id} bookingStatus={booking.status} deliveries={emailDeliveries} />
     </section>
   )
 }
@@ -211,6 +214,15 @@ export default async function MasterDemosPage({ searchParams }: { searchParams: 
   })
   const selectedId = single(query.id)
   const selected = allBookings.find((booking) => booking.id === selectedId)
+  const emailDeliveries = selected ? await listCommercialDemoEmailDeliveries(selected.id) : []
+  const safeEmailDeliveries: DemoEmailDeliveryRow[] = emailDeliveries.map((delivery) => ({
+    email_type: delivery.email_type,
+    attempt_number: delivery.attempt_number,
+    status: delivery.status,
+    sent_at: delivery.sent_at,
+    last_error: delivery.last_error,
+    created_at: delivery.created_at,
+  }))
   const filters = { status: validStatus, from, to, month }
   const calendarBookings = allBookings.filter((booking) => localDate(booking.start_at).startsWith(month))
 
@@ -317,7 +329,7 @@ export default async function MasterDemosPage({ searchParams }: { searchParams: 
           )}
         </section>
 
-        {selected ? <ProspectDetails booking={selected} /> : null}
+        {selected ? <ProspectDetails booking={selected} emailDeliveries={safeEmailDeliveries} /> : null}
 
         <div id="schedule-settings" className="mt-8 scroll-mt-6">
           <h2 className="mb-4 text-xl font-semibold text-zinc-950">Configuración comercial</h2>

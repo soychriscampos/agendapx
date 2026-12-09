@@ -1,6 +1,6 @@
 # Reservaciones comerciales de HelloPx
 
-La Fase 1 prepara el dominio y las tablas de reservaciones comerciales por separado de las citas de pacientes. No incluye interfaz MASTER, formulario público, envío real de correo ni integración con Google Calendar/Meet.
+El dominio de reservaciones comerciales permanece separado de las citas de pacientes. La interfaz MASTER, el formulario público y los tres correos transaccionales viven en la aplicación; no se automatiza la creación de reuniones de Google Meet.
 
 ## Esquema
 
@@ -33,7 +33,22 @@ Los cambios de disponibilidad, bloqueos, configuración y reservaciones comparte
 
 RLS queda habilitado en todas las tablas. `anon`, `authenticated` y `PUBLIC` no reciben acceso directo ni permiso de ejecución sobre RPCs comerciales. Se revocan explícitamente permisos previos y `service_role` recibe solo `SELECT` directo; las escrituras pasan por RPCs. La migración comprueba los privilegios efectivos, incluida la configuración ACL predeterminada. Las lecturas administrativas deberán validar `requireRole('MASTER')` antes de usar `createAdminClient()`. La creación devuelve un comprobante mínimo (ID, horario y estado), sin datos del prospecto.
 
-Cada intento de correo tiene fila, número y token propios. El claim serializa reintentos, concede un intento a la vez y reemplaza claims `SENDING` abandonados después de 15 minutos. Un intento obsoleto no puede finalizar ni sobrescribir otro posterior. Se pueden reintentar los fallidos y se conserva la clave estable `commercial-demo/<idempotency-key>` para la futura integración con la idempotencia de Resend. `BOOKING_ADMIN_NOTIFICATION` identifica el correo al responsable comercial, separado de los avisos al prospecto. No se envían correos en esta fase.
+Cada intento de correo tiene fila, número y token propios. El claim serializa reintentos, concede un intento a la vez y reemplaza claims `SENDING` abandonados después de 15 minutos. Un intento obsoleto no puede finalizar ni sobrescribir otro posterior. Resend recibe la clave estable `commercial-demo/<idempotency-key>` para que los reintentos no dupliquen mensajes aceptados. `BOOKING_ADMIN_NOTIFICATION` identifica el correo al responsable comercial, separado de los avisos al prospecto. Los errores se sanitizan y persisten en la entrega; desde el detalle de MASTER se pueden reintentar los intentos fallidos.
+
+### Correos transaccionales
+
+- `BOOKING_RECEIVED`: solicitud recibida y horario solicitado para el prospecto.
+- `BOOKING_ADMIN_NOTIFICATION`: datos de contacto, horario y enlace al detalle MASTER para el responsable comercial.
+- `BOOKING_CONFIRMED`: horario confirmado y botón al enlace de Google Meet para el prospecto. Se intenta después de guardar el estado `CONFIRMED`; el fallo no revierte la confirmación.
+
+La aplicación necesita estas variables de entorno del servidor:
+
+- `RESEND_API_KEY`: clave secreta de Resend.
+- `RESEND_FROM_EMAIL`: remitente verificado en Resend.
+- `COMMERCIAL_DEMO_ADMIN_EMAIL`: destinatario del aviso de nueva solicitud; debe definirlo el equipo, no se incluye una dirección por defecto.
+- `APP_URL`: origen público de la aplicación, reutilizado para enlazar al panel MASTER.
+
+No se envían correos durante pruebas estáticas. Los reintentos usan la misma clave Resend que el intento original. Si una instancia de la aplicación se detiene antes de finalizar un intento, el claim `SENDING` puede tardar hasta 15 minutos en poder reclamarse de nuevo.
 
 ## Pruebas
 
