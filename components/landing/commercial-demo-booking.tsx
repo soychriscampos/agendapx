@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import Image from 'next/image'
 import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
 import { addLocalDays, getDateTimeInTimezone } from '@/lib/agenda/timezone'
 import { loadDemoAvailability, requestDemoBooking, type BookingLead } from '@/app/demo-booking/actions'
@@ -20,7 +21,8 @@ function monthEnd(month: string) {
   return `${String(year).padStart(4, '0')}-${String(number).padStart(2, '0')}-${String(new Date(Date.UTC(year, number, 0)).getUTCDate()).padStart(2, '0')}`
 }
 function dateLabel(date: string) {
-  return new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${date}T12:00:00Z`))
+  const label = new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${date}T12:00:00Z`))
+  return label.charAt(0).toLocaleUpperCase('es-MX') + label.slice(1)
 }
 function timeLabel(instant: string) {
   return new Intl.DateTimeFormat('es-MX', { timeZone: timezone, hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(instant))
@@ -128,7 +130,8 @@ export default function CommercialDemoBooking() {
   const todayMonth = monthOf(mazatlanDate())
   const maxMonth = monthOf(addLocalDays(mazatlanDate(), maximumNoticeDays))
   const loadingAvailability = open && step === 2 && loadedRequestKey !== `${month}:${refresh}`
-  const monthTitle = month ? new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${month}-15T12:00:00Z`)) : ''
+  const monthText = month ? new Intl.DateTimeFormat('es-MX', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${month}-15T12:00:00Z`)) : ''
+  const monthTitle = monthText ? monthText.charAt(0).toLocaleUpperCase('es-MX') + monthText.slice(1) : ''
 
   function closeDialog() { dialogRef.current?.close() }
   function handleClose() {
@@ -184,18 +187,18 @@ export default function CommercialDemoBooking() {
   >
     <div className={styles.panel}>
       <div className={styles.topbar}>
-        <span className={styles.wordmark}>Hello<span>Px</span></span>
+        <span className={styles.wordmark}><Image src="/logo.png?v=2" alt="" width={28} height={28} /><span className={styles.wordmarkText}>Hello<span>Px</span></span></span>
         <button type="button" className={styles.close} onClick={closeDialog} aria-label="Cerrar diálogo"><X size={20} /></button>
       </div>
       {step === 1 && <>
-        <p className={styles.eyebrow}>DEMOSTRACIÓN PERSONALIZADA · PASO 1 DE 2</p>
+        <p className={styles.eyebrow}>¡AGENDA TU DEMO!</p>
         <h2 ref={stepTitleRef} tabIndex={-1} id="demo-booking-title">Cuéntanos sobre tu consultorio.</h2>
-        <p className={styles.intro}>Usaremos estos datos para preparar tu demostración y contactarte.</p>
+        <p className={styles.intro}>Necesitamos unos datos acerca de ti.</p>
         <form className={styles.form} onSubmit={continueToTimes}>
-          <label>Nombre completo<input ref={firstInputRef} autoComplete="name" required minLength={2} maxLength={120} value={lead.fullName} onChange={(event) => setLead({ ...lead, fullName: event.target.value })} /></label>
-          <label>Especialidad<input autoComplete="organization-title" required minLength={2} maxLength={100} value={lead.specialty} onChange={(event) => setLead({ ...lead, specialty: event.target.value })} /></label>
-          <label>WhatsApp<input type="tel" autoComplete="tel" inputMode="tel" required minLength={8} maxLength={24} pattern="[+0-9() .-]{8,24}" value={lead.whatsapp} onChange={(event) => setLead({ ...lead, whatsapp: event.target.value })} /></label>
-          <label>Correo electrónico<input type="email" autoComplete="email" required maxLength={254} value={lead.email} onChange={(event) => setLead({ ...lead, email: event.target.value })} /></label>
+          <label>Nombre completo<input ref={firstInputRef} autoComplete="name" placeholder="Juan Pérez Pérez" required minLength={2} maxLength={120} value={lead.fullName} onChange={(event) => setLead({ ...lead, fullName: event.target.value })} /></label>
+          <label>Especialidad<input autoComplete="organization-title" placeholder="Dermatología" required minLength={2} maxLength={100} value={lead.specialty} onChange={(event) => setLead({ ...lead, specialty: event.target.value })} /></label>
+          <label>WhatsApp<input type="tel" autoComplete="tel" inputMode="tel" placeholder="10 dígitos" required minLength={8} maxLength={24} pattern="[+0-9() .-]{8,24}" value={lead.whatsapp} onChange={(event) => setLead({ ...lead, whatsapp: event.target.value })} /></label>
+          <label>Correo electrónico<input type="email" autoComplete="email" placeholder="correo@dominio.com" required maxLength={254} value={lead.email} onChange={(event) => setLead({ ...lead, email: event.target.value })} /></label>
           <label>Ciudad y estado<input autoComplete="address-level2" required minLength={2} maxLength={120} value={lead.cityState} onChange={(event) => setLead({ ...lead, cityState: event.target.value })} placeholder="Mazatlán, Sinaloa" /></label>
           <label className={styles.consent}><input type="checkbox" required checked={lead.privacyAccepted} onChange={(event) => setLead({ ...lead, privacyAccepted: event.target.checked })} /> <span>Acepto el <a href="/privacy" target="_blank" rel="noreferrer">Aviso de privacidad</a> y autorizo que HelloPx me contacte sobre esta demostración.</span></label>
           <label className={styles.honeypot} aria-hidden="true">Sitio web<input tabIndex={-1} autoComplete="off" value={lead.website} onChange={(event) => setLead({ ...lead, website: event.target.value })} /></label>
@@ -206,9 +209,9 @@ export default function CommercialDemoBooking() {
         <button className={styles.back} type="button" onClick={() => setStep(1)}><ArrowLeft size={16} /> Regresar a mis datos</button>
         <p className={styles.eyebrow}>ELIGE UN HORARIO · PASO 2 DE 2</p>
         <h2 ref={stepTitleRef} tabIndex={-1} id="demo-booking-title">¿Cuándo te viene bien?</h2>
-        <p className={styles.intro}>Horarios disponibles en <strong>hora de Mazatlán, Sinaloa</strong>.</p>
+        <p className={styles.intro}>Elige un día y una hora disponibles.</p>
         <div className={styles.calendar}>
-          <div className={styles.monthNav}><button type="button" aria-label="Mes anterior" disabled={month <= todayMonth} onClick={() => { setSelectedSlot(''); setMonth((value) => addLocalDays(`${value}-01`, -1).slice(0, 7)) }}><ArrowLeft size={18} /></button><h3>{monthTitle}</h3><button type="button" aria-label="Mes siguiente" disabled={month >= maxMonth} onClick={() => { setSelectedSlot(''); setMonth((value) => addLocalDays(`${value}-28`, 10).slice(0, 7)) }}><ArrowRight size={18} /></button></div>
+          <div className={styles.monthNav}><button type="button" aria-label="Mes anterior" disabled={month <= todayMonth} onClick={() => { setSelectedSlot(''); setMonth((value) => addLocalDays(`${value}-01`, -1).slice(0, 7)) }}><ArrowLeft size={18} /></button><div className={styles.monthHeading}><h3>{monthTitle}</h3></div><button type="button" aria-label="Mes siguiente" disabled={month >= maxMonth} onClick={() => { setSelectedSlot(''); setMonth((value) => addLocalDays(`${value}-28`, 10).slice(0, 7)) }}><ArrowRight size={18} /></button></div>
           <div className={styles.days} aria-label="Fechas disponibles">
             {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((day, index) => <span className={styles.dayLabel} key={`${day}-${index}`}>{day}</span>)}
             {dates.map((date, index) => date ? <button
@@ -218,7 +221,6 @@ export default function CommercialDemoBooking() {
               onClick={() => { setSelectedDate(date); setSelectedSlot('') }}
             >{Number(date.slice(-2))}</button> : <span key={`empty-${index}`} aria-hidden="true" />)}
           </div>
-          <p className={styles.timezone}>Todos los horarios se muestran en hora de Mazatlán, Sinaloa.</p>
           <div className={styles.timeList} aria-live="polite">
             {loadingAvailability ? <p className={styles.message}>Consultando disponibilidad…</p>
               : availabilityError ? <div className={styles.error}><p>{availabilityError}</p><button type="button" onClick={() => setRefresh((value) => value + 1)}>Reintentar</button></div>
