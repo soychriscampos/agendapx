@@ -6,6 +6,7 @@ import { addLocalDays, getDateTimeInTimezone } from '@/lib/agenda/timezone'
 import { loadDemoAvailability, requestDemoBooking, type BookingLead } from '@/app/demo-booking/actions'
 import { Button } from './ui'
 import styles from './commercial-demo-booking.module.css'
+import { trackCommercialEvent } from '@/lib/analytics/commercial-events'
 
 const timezone = 'America/Mazatlan'
 const emptyLead = { fullName: '', specialty: '', whatsapp: '', email: '', cityState: '', startAt: '', website: '', formStartedAt: 0, privacyAccepted: false }
@@ -44,6 +45,7 @@ export default function CommercialDemoBooking() {
   const [loadedRequestKey, setLoadedRequestKey] = useState('')
   const [successSlot, setSuccessSlot] = useState<Slot | null>(null)
   const [maximumNoticeDays, setMaximumNoticeDays] = useState(31)
+  const leadEventSent = useRef(false)
 
   useEffect(() => {
     const handleOpen = (event: MouseEvent) => {
@@ -60,6 +62,7 @@ export default function CommercialDemoBooking() {
       setSlots([])
       setRefresh((value) => value + 1)
       setSuccessSlot(null)
+      leadEventSent.current = false
       setBookingError('')
       setAvailabilityError('')
       setOpen(true)
@@ -139,6 +142,7 @@ export default function CommercialDemoBooking() {
     setSelectedSlot('')
     setRefresh((value) => value + 1)
     setStep(2)
+    trackCommercialEvent('demo_form_step_completed')
   }
   async function submitBooking() {
     if (!selectedSlot || submitting) return
@@ -150,6 +154,11 @@ export default function CommercialDemoBooking() {
         const slot = { startAt: result.booking.start_at, endAt: result.booking.end_at }
         setSuccessSlot(slot)
         setStep(3)
+        if (!leadEventSent.current) {
+          leadEventSent.current = true
+          trackCommercialEvent('demo_form_step_completed')
+          trackCommercialEvent('generate_lead')
+        }
         return
       }
       if (result.code === 'SLOT_UNAVAILABLE') {
@@ -215,7 +224,7 @@ export default function CommercialDemoBooking() {
               : availabilityError ? <div className={styles.error}><p>{availabilityError}</p><button type="button" onClick={() => setRefresh((value) => value + 1)}>Reintentar</button></div>
                 : slots.length === 0 ? <p className={styles.message}>No hay horarios disponibles en este mes. Prueba con otro mes.</p>
                   : !selectedDate ? <p className={styles.message}>Selecciona una fecha disponible.</p>
-                  : <><h3>{dateLabel(selectedDate)}</h3><div className={styles.times}>{daySlots.map((slot) => <button type="button" key={slot.startAt} aria-pressed={selectedSlot === slot.startAt} className={selectedSlot === slot.startAt ? styles.selectedTime : undefined} onClick={() => { setSelectedSlot(slot.startAt); setBookingError('') }}>{timeLabel(slot.startAt)}</button>)}</div></>}
+                  : <><h3>{dateLabel(selectedDate)}</h3><div className={styles.times}>{daySlots.map((slot) => <button type="button" key={slot.startAt} aria-pressed={selectedSlot === slot.startAt} className={selectedSlot === slot.startAt ? styles.selectedTime : undefined} onClick={() => { setSelectedSlot(slot.startAt); setBookingError(''); trackCommercialEvent('demo_slot_selected') }}>{timeLabel(slot.startAt)}</button>)}</div></>}
           </div>
         </div>
         {bookingError && <p className={styles.errorText} role="alert">{bookingError}</p>}

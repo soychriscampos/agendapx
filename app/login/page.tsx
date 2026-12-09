@@ -1,5 +1,11 @@
 import { LoginForm } from '@/app/login/login-form'
 import { redirectAuthenticatedUser } from '@/lib/auth'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Iniciar sesión | HelloPx',
+  robots: { index: false, follow: false },
+}
 
 type LoginPageProps = { searchParams: Promise<{ error?: string }> }
 

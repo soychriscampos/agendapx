@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
+import CookieConsent from '@/components/landing/cookie-consent'
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad | HelloPx',
@@ -26,6 +27,17 @@ const sections = [
         <p>Si manifiestas interés en conocer o contratar HelloPx, podremos solicitar tu nombre y un medio de contacto.</p>
         <p>Estos datos se utilizarán para atender tu solicitud, proporcionarte información sobre nuestros servicios o coordinar una demostración personalizada, de acuerdo con las autorizaciones que otorgues.</p>
         <p>Puedes solicitar el acceso, rectificación, cancelación u oposición al tratamiento de tus datos personales, así como revocar tu consentimiento cuando corresponda, escribiendo a <a href="mailto:hellopx.app@gmail.com">hellopx.app@gmail.com</a>.</p>
+      </>
+    ),
+  },
+  {
+    title: 'Cookies y medición estadística',
+    content: (
+      <>
+        <p>El sitio puede utilizar cookies y tecnologías necesarias para funcionar, mantener la seguridad, recordar preferencias y ofrecer las funciones que solicitas. Estas tecnologías no se usan para medición publicitaria.</p>
+        <p>Con tu consentimiento, HelloPx puede utilizar cookies o tecnologías similares de análisis estadístico mediante Google Tag Manager y Google Analytics. Su finalidad es conocer de forma agregada cómo se utiliza la landing y evaluar interacciones comerciales, para mejorar el sitio.</p>
+        <p>Las herramientas estadísticas no se cargan hasta que aceptes su uso. Los eventos de medición de la landing no incluyen nombres, teléfonos, correos, datos clínicos ni el contenido de formularios.</p>
+        <p>Puedes aceptar o rechazar las cookies estadísticas con la misma facilidad, y modificar tu decisión en cualquier momento desde el control «Preferencias de cookies» que aparece en la landing. La preferencia se recuerda en este navegador. Si la eliminas, volveremos a preguntarte.</p>
       </>
     ),
   },
@@ -134,7 +146,7 @@ export default function PrivacyPolicy() {
           <p className="text-sm font-medium text-zinc-500">HelloPx</p>
           <h1 className="mt-5 text-4xl font-semibold tracking-[-0.05em] text-zinc-950 sm:text-5xl sm:leading-tight">Política de Privacidad</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-600">Esta Política de Privacidad describe cómo HelloPx recopila, utiliza y protege la información cuando utilizas el servicio.</p>
-          <p className="mt-6 text-sm text-zinc-500">Última actualización: 29 de septiembre de 2026</p>
+          <p className="mt-6 text-sm text-zinc-500">Última actualización: 8 de diciembre de 2026</p>
         </div>
 
         <div className="divide-y divide-zinc-200">
@@ -156,6 +168,7 @@ export default function PrivacyPolicy() {
           <Link href="/data-deletion" className="text-[#258db0] underline decoration-zinc-300 underline-offset-4 hover:text-zinc-950 hover:decoration-zinc-950">Eliminación de datos</Link>
         </nav>
       </footer>
+      <CookieConsent allowAnalytics={false} />
     </main>
   )
 }

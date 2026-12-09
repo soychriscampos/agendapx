@@ -10,6 +10,7 @@ import { Button, Card, Container, Icon, Section, SectionHeading } from './ui'
 import styles from './sections.module.css'
 import LandingInteractions from './landing-interactions'
 import CommercialDemoBooking from './commercial-demo-booking'
+import CookieConsent from './cookie-consent'
 
 const benefits = ['Tu mismo número', 'Atención inmediata', 'Disponibilidad 24/7', 'Especialización en áreas de la salud']
 
@@ -146,7 +147,7 @@ export function LandingFooter() {
   </Container></footer>
 }
 
-export function LandingClientEnhancements() { return <><CommercialDemoBooking /><ScrollReveal /></> }
+export function LandingClientEnhancements() { return <><CommercialDemoBooking /><ScrollReveal /><CookieConsent allowAnalytics={process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview'} /></> }
 
 // Secciones heredadas conservadas para revisión futura. La especificación aprobada
 // las retira del renderizado, pero sus componentes no se eliminan.
