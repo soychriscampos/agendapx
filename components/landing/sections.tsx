@@ -11,6 +11,7 @@ import styles from './sections.module.css'
 import LandingInteractions from './landing-interactions'
 import CommercialDemoBooking from './commercial-demo-booking'
 import CookieConsent from './cookie-consent'
+import CookiePreferencesLink from './cookie-preferences-link'
 
 const benefits = ['Tu mismo número', 'Atención inmediata', 'Disponibilidad 24/7', 'Especialización en áreas de la salud']
 
@@ -141,7 +142,7 @@ export function LandingFooter() {
     <div className={styles.footerGrid}>
       <div><Link href="/" className={styles.brand}><Image src="/logo.png?v=2" alt="" width={28} height={28} />Hello<span>Px</span></Link><p>HelloPx crea tu recepcionista virtual con IA y voz natural para tu consultorio o clínica.</p></div>
       <div><h3>PRODUCTO</h3><Link href="#como">Cómo funciona</Link><Link href="#calculadora">Calculadora</Link><Link href="#faq">FAQ</Link></div>
-      <div><h3>LEGAL</h3><Link href="/terms">Términos</Link><Link href="/privacy">Privacidad</Link><Link href="/data-deletion">Eliminación de datos</Link></div>
+      <div><h3>LEGAL</h3><Link href="/terms">Términos</Link><Link href="/privacy">Privacidad</Link><Link href="/data-deletion">Eliminación de datos</Link><CookiePreferencesLink /></div>
     </div>
     <div className={styles.footerBottom}><span>© HelloPx · <a href="https://x.com/soychriscampos">Christian Campos</a> · {new Date().getFullYear()}</span><span>Hecho con <b>♥</b> en México</span></div>
   </Container></footer>

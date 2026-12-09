@@ -8,6 +8,7 @@ import styles from './cookie-consent.module.css'
 const storageKey = 'hellopx:analytics-consent'
 const gtmId = 'GTM-KS8WT2LM'
 const consentEvent = 'hellopx:cookie-consent-change'
+const openPreferencesEvent = 'hellopx:open-cookie-preferences'
 type Consent = 'accepted' | 'rejected' | null
 let memoryChoice: Consent = null
 let memoryChoiceSet = false
@@ -38,6 +39,19 @@ function subscribeConsent(onChange: () => void) {
   }
 }
 
+function updateAnalyticsConsent(accepted: boolean) {
+  if (window.__hellopxAnalyticsConsent === accepted) return
+  window.__hellopxAnalyticsConsent = accepted
+  if (window.dataLayer) {
+    window.dataLayer.push(['consent', 'update', {
+      analytics_storage: accepted ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    }])
+  }
+}
+
 export default function CookieConsent({ allowAnalytics }: { allowAnalytics: boolean }) {
   const storedConsent = useSyncExternalStore(subscribeConsent, getConsentSnapshot, () => 'pending')
   const ready = storedConsent !== 'pending'
@@ -46,19 +60,11 @@ export default function CookieConsent({ allowAnalytics }: { allowAnalytics: bool
 
   useEffect(() => {
     if (!ready) return
-    const accepted = allowAnalytics && consent === 'accepted'
-    window.__hellopxAnalyticsConsent = accepted
-    if (window.dataLayer) {
-      window.dataLayer.push(['consent', 'update', {
-        analytics_storage: accepted ? 'granted' : 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-      }])
-    }
+    updateAnalyticsConsent(allowAnalytics && consent === 'accepted')
   }, [allowAnalytics, consent, ready])
 
   function savePreference(value: Exclude<Consent, null>) {
+    updateAnalyticsConsent(allowAnalytics && value === 'accepted')
     memoryChoice = value
     memoryChoiceSet = true
     try {
@@ -75,23 +81,29 @@ export default function CookieConsent({ allowAnalytics }: { allowAnalytics: bool
       const target = event.target instanceof Element ? event.target.closest('[data-demo]') : null
       if (target) trackCommercialEvent('demo_cta_click')
     }
+    const onPreferencesOpen = () => setEditing(true)
     document.addEventListener('click', onCtaClick)
-    return () => document.removeEventListener('click', onCtaClick)
+    window.addEventListener(openPreferencesEvent, onPreferencesOpen)
+    return () => {
+      document.removeEventListener('click', onCtaClick)
+      window.removeEventListener(openPreferencesEvent, onPreferencesOpen)
+    }
   }, [])
 
   return <>
     {allowAnalytics && ready && consent === 'accepted' && <Script id="hellopx-gtm" strategy="afterInteractive">
       {`(function(w,d){if(w.__hellopxGtmLoaded)return;w.__hellopxGtmLoaded=true;w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${gtmId}';d.head.appendChild(s);})(window,document);`}
     </Script>}
-    {ready && (consent === null || editing) ? <aside className={styles.banner} aria-label="Preferencias de cookies" aria-live="polite">
+    {ready && (consent === null || editing) ? <aside className={styles.banner} aria-label="Uso de cookies" aria-live="polite">
       <div className={styles.copy}>
-        <strong>Tu privacidad importa</strong>
-        <p>Usamos tecnologías necesarias para el sitio. Con tu permiso, también medimos el uso de la landing para mejorarla.</p>
+        <strong>Uso de cookies</strong>
+        <p>Utilizamos cookies para el funcionamiento del sitio y, con tu permiso, para conocer cómo lo utilizan nuestros visitantes y mejorar su experiencia.</p>
+        <a className={styles.privacyLink} href="/privacy">Aviso de privacidad</a>
       </div>
       <div className={styles.actions}>
-        <button type="button" className={styles.secondary} onClick={() => savePreference('rejected')}>Rechazar estadísticas</button>
-        <button type="button" className={styles.primary} onClick={() => savePreference('accepted')}>Aceptar estadísticas</button>
+        <button type="button" className={styles.decision} onClick={() => savePreference('rejected')}>Rechazar</button>
+        <button type="button" className={styles.decision} onClick={() => savePreference('accepted')}>Aceptar</button>
       </div>
-    </aside> : ready ? <button className={styles.preferences} type="button" onClick={() => setEditing(true)}>Preferencias de cookies</button> : null}
+    </aside> : null}
   </>
 }

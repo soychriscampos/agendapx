@@ -37,7 +37,7 @@ const sections = [
         <p>El sitio puede utilizar cookies y tecnologías necesarias para funcionar, mantener la seguridad, recordar preferencias y ofrecer las funciones que solicitas. Estas tecnologías no se usan para medición publicitaria.</p>
         <p>Con tu consentimiento, HelloPx puede utilizar cookies o tecnologías similares de análisis estadístico mediante Google Tag Manager y Google Analytics. Su finalidad es conocer de forma agregada cómo se utiliza la landing y evaluar interacciones comerciales, para mejorar el sitio.</p>
         <p>Las herramientas estadísticas no se cargan hasta que aceptes su uso. Los eventos de medición de la landing no incluyen nombres, teléfonos, correos, datos clínicos ni el contenido de formularios.</p>
-        <p>Puedes aceptar o rechazar las cookies estadísticas con la misma facilidad, y modificar tu decisión en cualquier momento desde el control «Preferencias de cookies» que aparece en la landing. La preferencia se recuerda en este navegador. Si la eliminas, volveremos a preguntarte.</p>
+        <p>Puedes aceptar o rechazar las cookies estadísticas con la misma facilidad, y modificar tu decisión en cualquier momento desde el enlace «Cookies» del footer de la landing. La preferencia se recuerda en este navegador. Si la eliminas, volveremos a preguntarte.</p>
       </>
     ),
   },
